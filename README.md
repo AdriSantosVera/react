@@ -1,73 +1,54 @@
-# React + TypeScript + Vite
+# React Typed UI Lab
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplicacion React + TypeScript enfocada en construir componentes reutilizables con contratos de tipos estrictos.
 
-Currently, two official plugins are available:
+## Problema que resuelve
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+En interfaces complejas, los errores frecuentes suelen venir de props ambiguas y estados parciales mal modelados. Este proyecto demuestra un enfoque tipado para reducir esos fallos.
 
-## React Compiler
+## Arquitectura y decisiones clave
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- componente generico `DataTable<T>` para reutilizacion sin perder seguridad de tipos,
+- columnas basadas en `keyof T` para evitar claves invalidas,
+- estado de edicion con `Partial<T>` para formularios incompletos,
+- utilidad de fechas aislada en `utils` (`date-fns`).
 
-## Expanding the ESLint configuration
+## Estructura
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```text
+react/
+  src/
+    App.tsx
+    components/
+      DataTable.tsx
+    utils/
+      date-utils.ts
+  docs/
+    arquitectura-final.md
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Quick Start
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Requisitos: `Node.js 18+` y `npm 9+`.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+npm run dev
+npx tsc --noEmit
 ```
+
+## Calidad tecnica
+
+- tipado explicito en props, estado y utilidades,
+- validacion de tipos con `tsc --noEmit`,
+- separacion de responsabilidades entre UI, logica auxiliar y documentacion.
+
+## Documentacion tecnica
+
+- `docs/arquitectura-final.md`
+
+## Mejoras futuras
+
+- normalizar edicion por tipo de campo (number, boolean, date) en `DataTable<T>`,
+- tests de componentes con React Testing Library,
+- soporte de ordenacion y paginacion tipada.
